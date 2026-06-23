@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="新井 駿（Shun Arai）のサイバーパンク・ポートフォリオダッシュボード">
+    <title>Shun Arai | TERMINAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+    <!-- オープニングアニメーション -->
+    <div id="boot-sequence">
+        <div id="boot-code-container"></div>
+    </div>
+    <div class="loader" id="loader">
+        <div class="loader-text" id="loader-text"></div>
+        <div class="loader-overlay loader-overlay-left"></div>
+        <div class="loader-overlay loader-overlay-right"></div>
+    </div>
+
+    <!-- 背景エフェクト -->
+    <div id="code-bg-container"></div>
+    <div class="bg-grid"></div>
+    <div class="scanlines"></div>
+
+    <div class="dashboard">
+        <!-- 左側：コントロールパネル（サイドバー） -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo glow-text">SHUN_ARAI</h1>
+                <div class="sys-info">
+                    <p>STATUS: <span class="text-accent">ONLINE</span></p>
+                    <p>SYS.TIME: <span id="sys-clock">00:00:00</span></p>
+                    <p>LOC: 36.321, 139.002</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn is-active" data-target="view-home">
+                    <span class="prompt">></span> ./HOME
+                </button>
+                <button class="nav-btn" data-target="view-about">
+                    <span class="prompt">></span> ./ABOUT
+                </button>
+                <button class="nav-btn" data-target="view-works">
+                    <span class="prompt">></span> ./WORKS
+                </button>
+                <button class="nav-btn" data-target="view-appeal">
+                    <span class="prompt">></span> ./APPEAL
+                </button>
+                <button class="nav-btn" data-target="view-contact">
+                    <span class="prompt">></span> ./CONTACT
+                </button>
+            </nav>
+
+            <!-- システムログ（ターミナル風） -->
+            <div class="system-logs" id="system-logs">
+                <div class="log-content">
+                    <p>> SYS_VER 1.0.0 LOADED</p>
+                    <p>> INITIATING PROTOCOL...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 右側：メインモニター -->
+        <main class="main-monitor">
+            <div class="view-container">
+                
+                <!-- HOME View -->
+                <section id="view-home" class="view is-active">
+                    <div class="view-content flex-center">
+                        <div class="hero-box">
+                            <h2 class="hero-title glitch" data-text="CRAFTING THE WEB.">CRAFTING THE WEB.</h2>
+                            <p class="hero-subtitle typing-subtitle"></p>
+                            <div class="hero-stats">
+                                <div class="stat"><span class="stat-label">ROLE:</span> WEB CREATOR</div>
+                                <div class="stat"><span class="stat-label">BASE:</span> GUNMA, JP</div>
+                            </div>
+                            <div class="core-directive-wrap mt-40">
+                                <p class="core-directive glow-text blink-text-slow">> CORE DIRECTIVE: FOREVER</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 余白を埋めるサイバーフッター -->
+                    <div class="cyber-footer">
+                        <div class="footer-line"></div>
+                        <span>SYSTEM: ONLINE</span>
+                        <span class="sep">|</span>
+                        <span>ENCRYPTION: AES-256</span>
+                        <div class="footer-line"></div>
+                    </div>
+                </section>
+
+                <!-- ABOUT View -->
+                <section id="view-about" class="view">
+                    <div class="view-header">
+                        <h2>> EXEC ./ABOUT.EXE</h2>
+                    </div>
+                    <div class="view-content bento-grid">
+                        
+                        <!-- プロフィール概要 -->
+                        <div class="bento-item bento-profile bento-span-2">
+                            <div class="profile-header flex-align">
+                                <div class="profile-img-wrap">
+                                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=500&auto=format&fit=crop" alt="Profile" class="cyber-img">
+                                </div>
+                                <div>
+                                    <h3>新井 駿 / Shun Arai</h3>
+                                    <p class="text-accent">Web Designer / Creator</p>
+                                </div>
+                            </div>
+                            <div class="mt-20">
+                                <p class="desc">スピーディーな提案と丁寧なヒアリングで、クライアントと心を込めて一緒に作るWeb制作を大切にしています。</p>
+                            </div>
+                        </div>
+
+                        <!-- 独自パラメータ -->
+                        <div class="bento-item bento-params">
+                            <h4 class="bento-title">> PERSONAL.STATS</h4>
+                            <ul class="param-list">
+                                <li>
+                                    <span class="p-label">コミュニケーション</span>
+                                    <span class="p-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot off"></span></span>
+                                </li>
+                                <li>
+                                    <span class="p-label">スピード</span>
+                                    <span class="p-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot off"></span><span class="dot off"></span><span class="dot off"></span></span>
+                                </li>
+                                <li>
+                                    <span class="p-label">徹夜耐性</span>
+                                    <span class="p-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span>
+                                </li>
+                                <li>
+                                    <span class="p-label">肥満度</span>
+                                    <span class="p-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot off"></span></span>
+                                </li>
+                                <li>
+                                    <span class="p-label">ラーメン愛</span>
+                                    <span class="p-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span>
+                                </li>
+                                <li>
+                                    <span class="p-label">バレーボール</span>
+                                    <span class="p-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot off"></span></span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- ストーリー -->
+                        <div class="bento-item bento-story bento-span-3">
+                            <h4 class="bento-title">> ORIGIN_STORY.DAT</h4>
+                            <div class="story-grid">
+                                <div class="story-block">
+                                    <h5>[01] Beginning / 出会い</h5>
+                                    <p class="desc">群馬県出身。高崎商科大学卒業後、信用金庫・物流会社を経験。働く中で「自分の力で稼げるスキルを身につけたい」という想いが芽生え、2025年12月、信頼できる人が運営するWeb制作スクールへ入学。</p>
+                                </div>
+                                <div class="story-block">
+                                    <h5>[02] Challenge / 挑戦</h5>
+                                    <p class="desc">仕事と並行しながら学習を続け、2026年4月に退職しWeb制作に専念。カフェ・美容室・コーポレート・ECなど幅広い業種のサイト制作を経験。AIツールを活用したスピーディーな提案力を武器に成長中。</p>
+                                </div>
+                                <div class="story-block">
+                                    <h5>[03] Vision / 想い</h5>
+                                    <p class="desc">自分が豊かになったら、周りの人にも豊かになってほしい。クライアントと心を込めて一緒に作るWeb制作を目指しています。まだ駆け出しですが、誠実に、真剣に向き合います。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- スキル＆ツール -->
+                        <div class="bento-item bento-skills bento-span-3">
+                            <h4 class="bento-title">> SYS.SKILLS & ENV.TOOLS</h4>
+                            <div class="skill-flex">
+                                <div class="skill-col">
+                                    <ul class="skill-list">
+                                        <li>HTML / CSS <span class="bar"><span class="fill" style="width: 95%"></span></span></li>
+                                        <li>JavaScript <span class="bar"><span class="fill" style="width: 80%"></span></span></li>
+                                    </ul>
+                                </div>
+                                <div class="skill-col">
+                                    <ul class="skill-list">
+                                        <li>Web Design <span class="bar"><span class="fill" style="width: 90%"></span></span></li>
+                                        <li>UI / UX <span class="bar"><span class="fill" style="width: 85%"></span></span></li>
+                                    </ul>
+                                </div>
+                                <div class="skill-col tools-col">
+                                    <div class="tag-cloud">
+                                        <span class="tag">VS Code</span><span class="tag">Git/GitHub</span>
+                                        <span class="tag">Figma</span><span class="tag">Vercel</span>
+                                        <span class="tag">Cursor</span><span class="tag">Claude</span><span class="tag">Antigravity</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="cyber-footer">
+                        <div class="footer-line"></div>
+                        <span>MODULE: ABOUT_LOADED</span>
+                        <span class="sep">|</span>
+                        <span>MEMORY: OK</span>
+                        <div class="footer-line"></div>
+                    </div>
+                </section>
+
+                <!-- WORKS View -->
+                <section id="view-works" class="view">
+                    <div class="view-header">
+                        <h2>> LOAD DATA ./WORKS</h2>
+                    </div>
+                    <div class="view-content works-container">
+                        <div class="works-grid">
+                            
+                            <!-- Card 1 -->
+                            <div class="work-card-wrapper">
+                                <!-- はてなブロック -->
+                                <div class="mario-block">
+                                    <div class="click-hint">CLICK!</div>
+                                    <div class="q-mark">?</div>
+                                </div>
+                                <!-- 中身（初期非表示） -->
+                                <div class="work-card-cyber hidden-content">
+                                    <div class="work-card-inner">
+                                        <div class="work-card-img">
+                                            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=600&auto=format&fit=crop" alt="Cafe Blossom">
+                                            <div class="img-overlay"></div>
+                                        </div>
+                                        <div class="work-card-info">
+                                            <div class="id">DAT_01</div>
+                                            <h3>Cafe Blossom</h3>
+                                            <span class="cat">CAFE</span>
+                                            <p class="desc mt-10">地元カフェの温かみをやさしい配色と手書き感で表現</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="work-card-wrapper">
+                                <div class="mario-block"><div class="q-mark">?</div></div>
+                                <div class="work-card-cyber hidden-content">
+                                    <div class="work-card-inner">
+                                        <div class="work-card-img">
+                                            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600" alt="Hair Salon RICHE">
+                                            <div class="img-overlay"></div>
+                                        </div>
+                                        <div class="work-card-info">
+                                            <div class="id">DAT_02</div>
+                                            <h3>Hair Salon RICHE</h3>
+                                            <span class="cat">SALON</span>
+                                            <p class="desc mt-10">表参道サロンの上質感をモノトーンと余白で演出</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="work-card-wrapper">
+                                <div class="mario-block"><div class="q-mark">?</div></div>
+                                <div class="work-card-cyber hidden-content">
+                                    <div class="work-card-inner">
+                                        <div class="work-card-img">
+                                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop" alt="NextBridge">
+                                            <div class="img-overlay"></div>
+                                        </div>
+                                        <div class="work-card-info">
+                                            <div class="id">DAT_03</div>
+                                            <h3>株式会社NextBridge</h3>
+                                            <span class="cat">CORPORATE</span>
+                                            <p class="desc mt-10">SaaSの信頼感を数字とクリーンなレイアウトで訴求</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4 -->
+                            <div class="work-card-wrapper">
+                                <div class="mario-block"><div class="q-mark">?</div></div>
+                                <div class="work-card-cyber hidden-content">
+                                    <div class="work-card-inner">
+                                        <div class="work-card-img">
+                                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=600&auto=format&fit=crop" alt="Trattoria SOLE">
+                                            <div class="img-overlay"></div>
+                                        </div>
+                                        <div class="work-card-info">
+                                            <div class="id">DAT_04</div>
+                                            <h3>Trattoria SOLE</h3>
+                                            <span class="cat">RESTAURANT</span>
+                                            <p class="desc mt-10">イタリアの温もりをシェフストーリーと季節感で表現</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 5 -->
+                            <div class="work-card-wrapper">
+                                <div class="mario-block"><div class="q-mark">?</div></div>
+                                <div class="work-card-cyber hidden-content">
+                                    <div class="work-card-inner">
+                                        <div class="work-card-img">
+                                            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=600&auto=format&fit=crop" alt="URBAN CLOSET">
+                                            <div class="img-overlay"></div>
+                                        </div>
+                                        <div class="work-card-info">
+                                            <div class="id">DAT_05</div>
+                                            <h3>URBAN CLOSET</h3>
+                                            <span class="cat">EC SITE</span>
+                                            <p class="desc mt-10">ジェンダーレスアパレルをスタイリッシュなECサイトで構築</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="cyber-footer">
+                        <div class="footer-line"></div>
+                        <span>DATA_BANK: 5 RECORDS</span>
+                        <span class="sep">|</span>
+                        <span>INDEX: SYNCHRONIZED</span>
+                        <div class="footer-line"></div>
+                    </div>
+                </section>
+
+                <!-- APPEAL View -->
+                <section id="view-appeal" class="view">
+                    <div class="view-header">
+                        <h2>> EXTRACT ./APPEAL_STRENGTHS</h2>
+                    </div>
+                    <div class="view-content bento-grid">
+                        
+                        <!-- 強み1 -->
+                        <div class="bento-item strength-cyber">
+                            <div class="strength-num glow-text">01</div>
+                            <h3>Speed / スピードと提案力</h3>
+                            <p class="desc">ご依頼から1〜2日以内に試作サイトをお見せできます。「こんなイメージかな？」という漠然とした段階から一緒に考えられるのが、私の強みです。</p>
+                        </div>
+                        
+                        <!-- 強み2 -->
+                        <div class="bento-item strength-cyber">
+                            <div class="strength-num glow-text">02</div>
+                            <h3>Honesty / 誠実なコミュニケーション</h3>
+                            <p class="desc">信頼できると思ったら、とことん頑張り合います。わからないことはわからないと正直にお伝えし、一緒に解決策を探します。駆け出しだからこそ、一件一件に全力で取り組みます。</p>
+                        </div>
+                        
+                        <!-- 強み3 -->
+                        <div class="bento-item strength-cyber">
+                            <div class="strength-num glow-text">03</div>
+                            <h3>Heart / 想いに寄り添う制作</h3>
+                            <p class="desc">自分が豊かになったら、周りの人にも豊かになってほしい。そんな想いでWeb制作に向き合っています。クライアント様のビジネスが少しでも前に進むお手伝いができれば、それが一番の喜びです。</p>
+                        </div>
+
+                        <!-- 安心訴求 -->
+                        <div class="bento-item bento-span-3 assurance-cyber">
+                            <h3 class="text-accent">> SYSTEM_ASSURANCE: はじめての方も、安心してご相談ください。</h3>
+                            <div class="assurance-flex">
+                                <div><span class="prompt">>></span> 無料でのご相談・お見積もり</div>
+                                <div><span class="prompt">>></span> 1〜2日での超速プロトタイプ提示</div>
+                                <div><span class="prompt">>></span> 嘘のない誠実なやりとりのお約束</div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="cyber-footer">
+                        <div class="footer-line"></div>
+                        <span>APPEAL_LOG: COMPLETE</span>
+                        <div class="footer-line"></div>
+                    </div>
+                </section>
+
+                <!-- CONTACT View -->
+                <section id="view-contact" class="view">
+                    <div class="view-header">
+                        <h2>> INIT ./CONTACT_PROTOCOL</h2>
+                    </div>
+                    <div class="view-content flex-center">
+                        <div class="contact-box">
+                            <p class="blink-text-slow">> ご相談・お仕事のご依頼はこちらからお願いいたします。</p>
+                            <form class="cyber-form" action="https://formspree.io/f/xzdozlva" method="POST">
+                                <div class="form-group">
+                                    <label>お名前 (NAME)</label>
+                                    <input type="text" name="name" class="cyber-input" placeholder="例：山田 太郎" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>メールアドレス (EMAIL)</label>
+                                    <input type="email" name="email" class="cyber-input" placeholder="例：info@example.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>お問い合わせ内容 (MESSAGE)</label>
+                                    <textarea name="message" class="cyber-input" rows="5" placeholder="ご依頼の概要やご予算などをご記入ください。" required></textarea>
+                                </div>
+                                <button type="submit" class="cyber-btn mt-20">
+                                    <span class="cyber-btn-label">送信する (SEND MESSAGE)</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="cyber-footer">
+                        <div class="footer-line"></div>
+                        <span>SECURE_CHANNEL: ESTABLISHED</span>
+                        <span class="sep">|</span>
+                        <span>WAITING FOR TRANSMISSION...</span>
+                        <div class="footer-line"></div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- GSAP & TextPlugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
